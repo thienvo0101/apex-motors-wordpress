@@ -1,0 +1,69 @@
+body:has(.motor) .apex-main{padding-top:0}
+body:has(.motor) .apex-header:not(.is-scrolled){
+ background:#fdfdfd;--apex-text-primary:#151619;--apex-text-secondary:#27282a;--apex-accent-gold:#252627;--apex-border-gold:#777
+}
+body:has(.motor) .apex-header:not(.is-scrolled) :is(a,button,.apex-icon){color:#202124}
+body:has(.motor) .apex-header:not(.is-scrolled) .apex-header__vip-btn:hover{background:#ddd}
+.motor{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:calc(var(--apex-header-height) + 18px) 0 74px;background:#fdfdfd;color:#1d1e20;touch-action:pan-y pinch-zoom}
+.motor-stage{position:relative;width:min(72vw,113svh,1280px);aspect-ratio:2.28;container-type:inline-size}
+.motor-slide,.motor-name{position:absolute;inset:0;text-align:center}
+.motor-name{height:50%;overflow:hidden;text-transform:uppercase;color:#797b7d;font:700 4.1cqw/1.15 var(--apex-font-sans);letter-spacing:.025em}
+.motor-name strong{display:block;white-space:nowrap;line-height:1.1;letter-spacing:-.025em;font-weight:700;color:#9a9c9e}
+.motor-slide img{position:absolute;inset:auto 0 0;width:100%;height:76%;object-fit:contain;object-position:center bottom;user-select:none}
+.motor-actions,.motor-nav{display:flex;align-items:center;justify-content:center;gap:14px}
+.motor-actions{margin-top:12px}
+.motor-actions>*{display:grid;place-items:center;width:clamp(140px,13vw,190px);height:46px;border-radius:5px;font:600 14px var(--apex-font-sans);color:#232426;border:1px solid #898989;transition:background .4s,transform .25s}
+.motor-actions button{background:var(--paint);border:none;color:white}
+.motor-actions>*:hover{transform:translateY(-3px);background:#212224;color:white}
+.motor-prev,.motor-next{position:absolute;top:49%;width:52px;height:60px;font:300 46px/1 Arial;color:#464749;transition:transform .25s}
+.motor-prev{left:5%}.motor-next{right:5%}
+.motor-prev:hover,.motor-next:hover{transform:scale(1.25);color:var(--paint)}
+.motor-nav{position:absolute;bottom:5%;gap:0}
+.motor-nav button{display:grid;place-items:center;width:26px;height:40px;color:#333;font-size:13px}
+.motor-nav button[aria-current]:before{content:"";width:6px;height:6px;background:#b5b6b8;border-radius:50%;transition:.3s}
+.motor-nav button[aria-current=true]:before{background:var(--paint);transform:scale(1.6)}
+.motor-nav .motor-play{margin-left:10px}
+.motor :focus-visible{outline:2px solid #202124;outline-offset:2px}
+@media(max-width:700px){
+ .motor{min-height:clamp(525px,86svh,740px)}
+ .motor-stage{width:96vw;aspect-ratio:1.85}
+ .motor-name{font-size:5.6cqw}
+ .motor-slide img{height:64%}
+ .motor-prev,.motor-next{top:auto;bottom:4%;font-size:34px;width:36px;height:44px}
+ .motor-prev{left:1%}.motor-next{right:1%}
+ .motor-nav{bottom:4%}
+ .motor-nav button{width:24px}
+ .motor-actions>*{width:38vw}
+ .motor-actions{margin-top:26px}
+ .motor-nav .motor-play{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:apex-out .28s ease-in both}
+ ::view-transition-new(root){animation:apex-in .42s ease-out both}
+ @keyframes apex-out{to{opacity:0;transform:translateX(-3vw)}}
+ @keyframes apex-in{from{opacity:0;transform:translateX(4vw)}}
+ .apex-card,.apex-btn{transition:transform .36s ease,box-shadow .36s ease,background-color .3s}
+ .apex-card:hover{transform:translateY(-5px)}
+ .apex-btn:hover{transform:translateY(-2px)}
+}
+body:has(.motor) .apex-header:not(.is-scrolled) .apex-header__icon-btn:hover{background:#ececec}
+body.has-compare-dock .motor{min-height:max(520px,calc(100svh - 95px))}
+body.has-compare-dock .motor-stage{width:min(72vw,96svh,1280px)}
+@media(max-width:1210px){
+ .apex-header .apex-header__vip-btn{display:none}
+ .apex-header .apex-header__nav{display:none}
+ .apex-header .apex-header__menu-toggle{display:inline-flex}
+}
+@media(max-width:700px){
+ .apex-header__inner{gap:4px;padding-inline:12px}
+ .apex-header__utils{gap:2px}
+ .apex-header__brand{font-size:13px;letter-spacing:.07em;gap:5px}
+ body.has-compare-dock .motor{min-height:max(480px,calc(100svh - 155px))}
+ body.has-compare-dock .motor-stage{width:96vw}
+}
+@media(max-width:430px){
+ .apex-header__brand span{display:none}
+ .apex-header__utils{gap:clamp(0px,2vw,8px)}
+}
+@media(max-width:350px){.apex-header__utils{gap:0}}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 44" width="260" height="44" fill="none" role="img" aria-label="Apex Motors">
+  <g>
+    <!-- Architectural Obsidian & Champagne Gold Crest -->
+    <path d="M22 3L38 9.2V21.5C38 30.6 31.3 37.2 22 40.5C12.7 37.2 6 30.6 6 21.5V9.2L22 3Z" fill="#101116" stroke="#C8A45D" stroke-width="1.5"/>
+    <path d="M22 6.8L34.5 11.7V21.2C34.5 28.4 29.2 33.6 22 36.4C14.8 33.6 9.5 28.4 9.5 21.2V11.7L22 6.8Z" stroke="#C8A45D" stroke-opacity="0.35" stroke-width="0.8"/>
+    <path d="M22 11.5L30.2 29H26.4L22 19.6L17.6 29H13.8L22 11.5Z" fill="#F5F3EE"/>
+    <path d="M18.2 25.2H25.8" stroke="#D9232E" stroke-width="1.8"/>
+  </g>
+  <g fill="#F5F3EE">
+    <text x="54" y="24" font-family="Cinzel, Georgia, serif" font-size="18.5" font-weight="600" letter-spacing="4.2">APEX MOTORS</text>
+  </g>
+  <g fill="#C8A45D">
+    <text x="55" y="36" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-size="7.5" font-weight="600" letter-spacing="3.6">ATELIER SHOWROOM</text>
+  </g>
+</svg>

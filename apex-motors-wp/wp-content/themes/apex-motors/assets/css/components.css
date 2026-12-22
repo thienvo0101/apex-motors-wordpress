@@ -1,0 +1,332 @@
+/* Apex Motors — Layer 4: Core Dark Luxury BEM Components (.apex-*) */
+.apex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-space-2);
+  min-height: 44px;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--apex-radius-xs);
+  font-size: var(--apex-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--apex-duration-fast) var(--apex-ease-luxury), border-color var(--apex-duration-fast) var(--apex-ease-luxury), color var(--apex-duration-fast) var(--apex-ease-luxury);
+}
+.apex-btn:disabled, .apex-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+.apex-btn--primary { background: var(--apex-accent-crimson); border-color: var(--apex-accent-crimson); color: var(--apex-text-on-crimson); }
+.apex-btn--primary:hover { background: var(--apex-accent-crimson-hover); border-color: var(--apex-accent-crimson-hover); color: var(--apex-text-on-crimson); }
+.apex-btn--gold { background: var(--apex-accent-gold); border-color: var(--apex-accent-gold); color: var(--apex-text-inverse); }
+.apex-btn--gold:hover { background: var(--apex-accent-gold-hover); border-color: var(--apex-accent-gold-hover); color: var(--apex-text-inverse); }
+.apex-btn--outline { background: transparent; border-color: var(--apex-border-gold); color: var(--apex-accent-gold); }
+.apex-btn--outline:hover { background: var(--apex-accent-gold-subtle); border-color: var(--apex-accent-gold); color: var(--apex-text-primary); }
+.apex-btn--ghost { background: var(--apex-bg-elevated); border-color: var(--apex-border-default); color: var(--apex-text-primary); }
+.apex-btn--ghost:hover { border-color: var(--apex-border-strong); color: var(--apex-accent-gold); }
+.apex-btn--sm { min-height: 36px; padding: 0.45rem 1rem; }
+.apex-btn--full { width: 100%; }
+
+/* Badges */
+.apex-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  background: var(--apex-bg-elevated);
+  color: var(--apex-text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.apex-badge--gold { background: var(--apex-accent-gold-subtle); border-color: var(--apex-border-gold); color: var(--apex-accent-gold); }
+.apex-badge--crimson { background: var(--apex-accent-crimson-subtle); border-color: var(--apex-border-crimson); color: var(--apex-text-primary); }
+.apex-badge--success { background: var(--apex-status-success-bg); border-color: rgba(46, 204, 113, 0.4); color: var(--apex-status-success); }
+.apex-badge--warning { background: var(--apex-status-warning-bg); border-color: rgba(229, 169, 59, 0.4); color: var(--apex-status-warning); }
+.apex-badge--danger { background: var(--apex-status-danger-bg); border-color: rgba(239, 83, 80, 0.4); color: var(--apex-status-danger); }
+.apex-badge--info { background: var(--apex-status-info-bg); border-color: rgba(90, 169, 230, 0.4); color: var(--apex-status-info); }
+
+/* 16:10 Vehicle Card */
+.apex-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--apex-bg-surface);
+  border: 1px solid var(--apex-border-subtle);
+  border-radius: var(--apex-radius-xs);
+  overflow: hidden;
+  transition: border-color var(--apex-duration-base) var(--apex-ease-luxury), transform var(--apex-duration-base) var(--apex-ease-luxury), box-shadow var(--apex-duration-base) var(--apex-ease-luxury);
+}
+.apex-card:hover { border-color: var(--apex-border-gold); transform: translateY(-2px); box-shadow: var(--apex-shadow-card); }
+.apex-card__media { position: relative; aspect-ratio: 16 / 10; background: var(--apex-bg-void); overflow: hidden; }
+.apex-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--apex-duration-slow) var(--apex-ease-luxury); }
+.apex-card:hover .apex-card__media img { transform: scale(1.03); }
+.apex-card__top-left, .apex-card__actions { position: absolute; top: var(--apex-space-3); z-index: 2; display: flex; gap: var(--apex-space-2); }
+.apex-card__top-left { left: var(--apex-space-3); }
+.apex-card__actions { right: var(--apex-space-3); }
+
+.apex-card__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--apex-radius-pill);
+  background: rgba(7, 7, 9, 0.78);
+  border: 1px solid var(--apex-border-default);
+  color: var(--apex-text-primary);
+  backdrop-filter: blur(8px);
+  transition: border-color var(--apex-duration-fast) var(--apex-ease-luxury), color var(--apex-duration-fast) var(--apex-ease-luxury), background-color var(--apex-duration-fast) var(--apex-ease-luxury);
+}
+.apex-card__icon-btn:hover { border-color: var(--apex-accent-gold); color: var(--apex-accent-gold); }
+.apex-card__icon-btn[aria-pressed="true"] { background: var(--apex-accent-gold); border-color: var(--apex-accent-gold); color: var(--apex-text-inverse); }
+.apex-card__icon-btn--wishlist[aria-pressed="true"] { background: var(--apex-accent-crimson); border-color: var(--apex-accent-crimson); color: var(--apex-text-on-crimson); }
+
+.apex-card__body { flex: 1 1 auto; display: flex; flex-direction: column; padding: var(--apex-space-5); }
+.apex-card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--apex-space-2); margin-bottom: var(--apex-space-2); }
+.apex-card__title { margin-bottom: var(--apex-space-4); font-family: var(--apex-font-display); font-size: 1.15rem; letter-spacing: 0.03em; }
+.apex-card__title a { color: var(--apex-text-primary); }
+.apex-card__title a:hover { color: var(--apex-accent-gold); }
+
+.apex-card__specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--apex-space-2);
+  padding-block: var(--apex-space-3);
+  margin-bottom: var(--apex-space-4);
+  border-block: 1px solid var(--apex-border-subtle);
+}
+.apex-card__spec-item { display: flex; flex-direction: column; gap: 2px; }
+.apex-card__spec-label, .apex-card__price-label { display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--apex-text-muted); }
+.apex-card__spec-val { font-size: var(--apex-text-sm); font-weight: 700; color: var(--apex-text-primary); }
+.apex-card__footer { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--apex-space-3); }
+.apex-card__price-val { font-size: 1.05rem; font-weight: 700; color: var(--apex-text-primary); }
+.apex-card__deposit { text-align: right; font-size: var(--apex-text-xs); font-weight: 600; color: var(--apex-accent-gold); }
+
+/* CLS-Safe Skeleton Cards */
+.apex-card--skeleton { pointer-events: none; }
+.apex-card--skeleton .apex-card__media { background: var(--apex-bg-elevated); }
+.apex-skeleton-box {
+  background: linear-gradient(90deg, var(--apex-bg-surface) 25%, var(--apex-bg-elevated) 50%, var(--apex-bg-surface) 75%);
+  background-size: 200% 100%;
+  animation: apex-shimmer 1.4s infinite linear;
+  border-radius: var(--apex-radius-xs);
+}
+.apex-skeleton-line { height: 14px; margin-bottom: var(--apex-space-3); }
+.apex-skeleton-line--title { height: 22px; width: 78%; }
+.apex-skeleton-line--short { width: 45%; }
+.apex-skeleton-line--bar { height: 48px; width: 100%; margin-block: var(--apex-space-3); }
+@keyframes apex-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Accessible Modals & Slide-Over Drawers */
+.apex-modal, .apex-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--apex-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--apex-space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--apex-duration-base) var(--apex-ease-luxury), visibility var(--apex-duration-base) var(--apex-ease-luxury);
+}
+.apex-drawer { z-index: var(--apex-z-drawer); justify-content: flex-end; padding: 0; }
+.apex-modal.is-open, .apex-drawer.is-open { opacity: 1; visibility: visible; }
+.apex-modal__backdrop, .apex-drawer__backdrop { position: absolute; inset: 0; background: var(--apex-bg-overlay); backdrop-filter: blur(6px); }
+
+.apex-modal__dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 640px;
+  max-height: min(90vh, 840px);
+  overflow-y: auto;
+  background: var(--apex-bg-surface);
+  border: 1px solid var(--apex-border-gold);
+  border-radius: var(--apex-radius-xs);
+  box-shadow: var(--apex-shadow-modal);
+  padding: var(--apex-space-6);
+}
+.apex-drawer__panel {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 380px);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--apex-bg-surface);
+  border-left: 1px solid var(--apex-border-default);
+  box-shadow: var(--apex-shadow-modal);
+  padding: var(--apex-space-6);
+  transform: translateX(100%);
+  transition: transform var(--apex-duration-base) var(--apex-ease-luxury);
+}
+.apex-drawer.is-open .apex-drawer__panel { transform: translateX(0); }
+
+.apex-modal__header, .apex-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--apex-space-4);
+  padding-bottom: var(--apex-space-4);
+  margin-bottom: var(--apex-space-5);
+  border-bottom: 1px solid var(--apex-border-subtle);
+}
+.apex-modal__close, .apex-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  color: var(--apex-text-secondary);
+}
+.apex-modal__close:hover, .apex-drawer__close:hover { border-color: var(--apex-accent-gold); color: var(--apex-text-primary); }
+
+/* ARIA-Live Toast Stack */
+.apex-toast-stack {
+  position: fixed;
+  top: calc(var(--apex-header-height) + var(--apex-space-3));
+  left: var(--apex-space-4);
+  right: var(--apex-space-4);
+  z-index: var(--apex-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-2);
+  pointer-events: none;
+}
+.apex-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--apex-space-3);
+  padding: var(--apex-space-4);
+  background: var(--apex-bg-elevated);
+  border: 1px solid var(--apex-border-default);
+  border-left: 3px solid var(--apex-accent-gold);
+  border-radius: var(--apex-radius-xs);
+  box-shadow: var(--apex-shadow-card);
+  font-size: var(--apex-text-sm);
+  color: var(--apex-text-primary);
+}
+.apex-toast--success { border-left-color: var(--apex-status-success); }
+.apex-toast--warning { border-left-color: var(--apex-status-warning); }
+.apex-toast--error { border-left-color: var(--apex-status-danger); }
+.apex-toast--info { border-left-color: var(--apex-status-info); }
+.apex-toast__close { color: var(--apex-text-muted); flex-shrink: 0; }
+.apex-toast__close:hover { color: var(--apex-text-primary); }
+
+@media (min-width: 768px) {
+  .apex-toast-stack { top: auto; left: auto; right: var(--apex-space-6); bottom: var(--apex-space-6); width: 360px; }
+  body.has-compare-dock .apex-toast-stack { bottom: 104px; }
+}
+
+/* Forms, Breadcrumbs, Empty States, Alerts & Pagination */
+.apex-form-grid { display: grid; grid-template-columns: 1fr; gap: var(--apex-space-4); }
+@media (min-width: 640px) { .apex-form-grid--2 { grid-template-columns: repeat(2, 1fr); } }
+.apex-form-group { display: flex; flex-direction: column; gap: var(--apex-space-2); }
+.apex-form-label { font-size: var(--apex-text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--apex-text-secondary); }
+.apex-field-error { font-size: var(--apex-text-xs); color: var(--apex-status-danger); }
+
+.apex-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--apex-space-2);
+  margin-bottom: var(--apex-space-3);
+  font-size: var(--apex-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apex-text-muted);
+}
+.apex-empty-state {
+  padding: var(--apex-space-12) var(--apex-space-6);
+  text-align: center;
+  background: var(--apex-bg-surface);
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+}
+.apex-alert {
+  padding: var(--apex-space-4) var(--apex-space-5);
+  border-radius: var(--apex-radius-xs);
+  border: 1px solid var(--apex-border-default);
+  background: var(--apex-bg-elevated);
+  font-size: var(--apex-text-sm);
+}
+.apex-alert--danger { border-color: rgba(239, 83, 80, 0.45); background: var(--apex-status-danger-bg); }
+.apex-alert--gold { border-color: var(--apex-border-gold); background: var(--apex-accent-gold-subtle); }
+
+.apex-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--apex-space-2); margin-top: var(--apex-space-10); }
+.apex-pagination__btn {
+  min-width: 40px;
+  height: 40px;
+  padding-inline: var(--apex-space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  background: var(--apex-bg-surface);
+  color: var(--apex-text-secondary);
+  font-size: var(--apex-text-sm);
+  font-weight: 600;
+}
+.apex-pagination__btn:hover, .apex-pagination__btn.is-active { border-color: var(--apex-accent-gold); background: var(--apex-accent-gold-subtle); color: var(--apex-text-primary); }
+
+/* Sticky Bottom Compare Dock */
+.apex-compare-dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--apex-z-compare-dock);
+  background: var(--apex-bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--apex-border-gold);
+  box-shadow: var(--apex-shadow-dock);
+  padding-block: var(--apex-space-3);
+}
+.apex-compare-dock__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--apex-space-3); }
+.apex-compare-dock__slots { display: flex; align-items: center; gap: var(--apex-space-2); flex: 1 1 auto; overflow-x: auto; }
+.apex-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--apex-space-2);
+  padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+  background: var(--apex-bg-elevated);
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  max-width: 220px;
+}
+.apex-compare-chip__img { width: 48px; height: 30px; object-fit: cover; border-radius: var(--apex-radius-xs); flex-shrink: 0; }
+.apex-compare-chip__name { font-size: var(--apex-text-xs); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.apex-compare-chip__remove { color: var(--apex-text-muted); padding: 2px; }
+.apex-compare-chip__remove:hover { color: var(--apex-status-danger); }
+.apex-compare-dock__empty-slot {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding-inline: var(--apex-space-4);
+  border: 1px dashed var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  font-size: var(--apex-text-xs);
+  color: var(--apex-text-muted);
+}
+.apex-compare-dock__actions { display: flex; align-items: center; gap: var(--apex-space-3); }
+@media (min-width: 1024px) { .apex-compare-dock__empty-slot { display: inline-flex; } }
+
+
+body.has-compare-dock { padding-bottom: 9rem; }
+.apex-compare-chip { flex-shrink: 0; }
+.apex-compare-dock__slots { min-width: 0; }
+@media(max-width: 767px) {
+  .apex-compare-dock__slots { flex-basis: 100%; }
+  .apex-compare-dock__actions { margin-inline: auto; }
+  body.has-compare-dock .apex-toast-stack { bottom: 9rem; }
+}

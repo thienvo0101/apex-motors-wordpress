@@ -1,0 +1,14 @@
+.apex-header .apex-lang{display:flex;align-items:center;gap:2px;min-height:40px;padding:0 3px;font:700 12px/1 Arial,sans-serif;letter-spacing:.03em;color:var(--apex-text-primary);white-space:nowrap}
+.apex-header .apex-lang button{opacity:.7;font:inherit;min-height:36px;padding:0 2px;color:inherit}
+.apex-header .apex-lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.apex-lang:before{content:"";height:12px;border-inline-start:1px solid currentColor;opacity:.35;order:1}
+.apex-lang button:last-child{order:2}
+html[lang=vi] body{--apex-font-display:Arial,sans-serif;--apex-font-sans:Arial,sans-serif;font-family:var(--apex-font-sans)}
+html[lang=vi] :is(h1,h2,h3,h4,.apex-section__title){line-height:1.24;letter-spacing:0}
+html[lang=vi] .apex-btn{letter-spacing:.045em;white-space:normal;text-align:center;line-height:1.4}
+html[lang=vi] .apex-header__menu a{letter-spacing:.06em;white-space:nowrap}
+html[lang=vi] .apex-compare-table td.is-best:after{content:"Tốt nhất"}
+html[lang=vi] .apex-card__spec-label{font-size:.65rem;letter-spacing:.02em}
+@media(max-width:1370px){.apex-header .apex-header__vip-btn{display:none}}
+@media(max-width:550px){.apex-header__brand span{display:none}.apex-header__utils{gap:2px}.apex-header__inner{padding-inline:10px;gap:3px}}
+@media(max-width:374px){.apex-header__utils .apex-header__icon-btn{width:34px;min-width:34px}.apex-header__utils{gap:0}.apex-header__inner{padding-inline:6px}}

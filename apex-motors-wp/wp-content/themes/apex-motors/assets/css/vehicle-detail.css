@@ -1,0 +1,202 @@
+/* Apex Motors — Layer 5 (Conditional): Single Vehicle Detail & Financing Calculator */
+.apex-pdp-hero { display: grid; grid-template-columns: 1fr; gap: var(--apex-space-8); padding: var(--apex-space-8) 0 var(--apex-space-12); }
+.apex-pdp-gallery { display: flex; flex-direction: column; gap: var(--apex-space-3); }
+.apex-pdp-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--apex-bg-surface);
+  border: 1px solid var(--apex-border-subtle);
+  border-radius: var(--apex-radius-xs);
+  overflow: hidden;
+}
+.apex-pdp-stage img, .apex-pdp-stage video, .apex-pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.apex-pdp-stage__actions { position: absolute; top: var(--apex-space-4); right: var(--apex-space-4); z-index: 3; display: flex; gap: var(--apex-space-2); }
+.apex-pdp-stage__video-btn { position: absolute; left: var(--apex-space-4); bottom: var(--apex-space-4); z-index: 3; }
+
+.apex-pdp-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--apex-space-2); }
+.apex-pdp-thumb {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--apex-border-subtle);
+  border-radius: var(--apex-radius-xs);
+  overflow: hidden;
+  opacity: 0.65;
+  transition: opacity var(--apex-duration-fast) var(--apex-ease-luxury), border-color var(--apex-duration-fast) var(--apex-ease-luxury);
+}
+.apex-pdp-thumb:hover, .apex-pdp-thumb.is-active { opacity: 1; border-color: var(--apex-accent-gold); }
+
+/* Sticky Acquisition Sidebar */
+.apex-pdp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-5);
+  padding: var(--apex-space-6);
+  background: var(--apex-bg-surface);
+  border: 1px solid var(--apex-border-subtle);
+  border-radius: var(--apex-radius-xs);
+}
+.apex-pdp-panel__header { display: flex; flex-direction: column; gap: var(--apex-space-2); }
+
+.apex-pdp-pricing {
+  padding: var(--apex-space-5);
+  background: var(--apex-bg-elevated);
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-3);
+}
+.apex-pdp-pricing__msrp-label { font-size: var(--apex-text-xs); letter-spacing: var(--apex-tracking-eyebrow); text-transform: uppercase; color: var(--apex-text-muted); }
+.apex-pdp-pricing__msrp-val { font-size: clamp(1.65rem, 2.5vw, 2.25rem); font-weight: 700; color: var(--apex-text-primary); line-height: 1.1; }
+.apex-pdp-pricing__deposit {
+  padding-top: var(--apex-space-3);
+  border-top: 1px solid var(--apex-border-gold);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--apex-space-3);
+}
+.apex-pdp-pricing__deposit-val { font-size: 1.1rem; font-weight: 700; color: var(--apex-accent-gold); }
+.apex-pdp-pricing__note { font-size: var(--apex-text-xs); color: var(--apex-text-muted); }
+
+/* Variation Swatches (pa_trim & pa_exterior_color) */
+.apex-variation-group { display: flex; flex-direction: column; gap: var(--apex-space-2); margin-bottom: var(--apex-space-4); }
+.apex-variation-group__head { display: flex; align-items: center; justify-content: space-between; font-size: var(--apex-text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--apex-text-muted); }
+.apex-variation-group__active { color: var(--apex-text-primary); font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+
+.apex-trim-list { display: flex; flex-wrap: wrap; gap: var(--apex-space-2); }
+.apex-trim-btn {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  background: var(--apex-bg-input);
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  font-size: var(--apex-text-xs);
+  font-weight: 600;
+  color: var(--apex-text-secondary);
+}
+.apex-trim-btn:hover { border-color: var(--apex-border-strong); color: var(--apex-text-primary); }
+.apex-trim-btn[aria-checked="true"], .apex-trim-btn.apex-swatch--active { background: var(--apex-accent-gold-subtle); border-color: var(--apex-accent-gold); color: var(--apex-text-primary); }
+
+.apex-color-list { display: flex; flex-wrap: wrap; gap: var(--apex-space-3); }
+.apex-color-swatch {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: var(--apex-radius-pill);
+  border: 1px solid var(--apex-border-strong);
+  background: var(--apex-bg-void);
+  transition: border-color var(--apex-duration-fast) var(--apex-ease-luxury), transform var(--apex-duration-fast) var(--apex-ease-luxury);
+}
+.apex-color-swatch__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--apex-radius-pill);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+}
+.apex-color-swatch[aria-checked="true"], .apex-color-swatch.apex-swatch--active { border: 2px solid var(--apex-accent-gold); transform: scale(1.08); }
+.apex-pdp-panel .variations_form .variations select.is-swatch-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.apex-pdp-actions { display: flex; flex-direction: column; gap: var(--apex-space-3); }
+
+/* 4-KPI Telemetry Ribbon & 11-Spec Matrix */
+.apex-telemetry-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--apex-border-subtle);
+  border: 1px solid var(--apex-border-subtle);
+  border-radius: var(--apex-radius-xs);
+  overflow: hidden;
+}
+.apex-kpi { padding: var(--apex-space-6); background: var(--apex-bg-surface); display: flex; flex-direction: column; gap: var(--apex-space-2); }
+.apex-kpi__label { font-size: var(--apex-text-xs); letter-spacing: var(--apex-tracking-eyebrow); text-transform: uppercase; color: var(--apex-text-muted); }
+.apex-kpi__value { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; color: var(--apex-text-primary); }
+
+.apex-spec-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--apex-border-subtle); }
+.apex-spec-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--apex-space-4); padding: var(--apex-space-4) var(--apex-space-2); border-bottom: 1px solid var(--apex-border-subtle); }
+.apex-spec-row__key { font-size: var(--apex-text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--apex-text-muted); }
+.apex-spec-row__val { font-size: var(--apex-text-sm); font-weight: 600; color: var(--apex-text-primary); text-align: right; }
+
+/* On-Road Price & Financing Calculator */
+.apex-calculator {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--apex-space-8);
+  padding: var(--apex-space-6);
+  background: var(--apex-bg-surface);
+  border: 1px solid var(--apex-border-subtle);
+  border-radius: var(--apex-radius-xs);
+}
+.apex-calculator__controls { display: flex; flex-direction: column; gap: var(--apex-space-5); }
+.apex-term-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--apex-space-2); }
+.apex-term-btn {
+  min-height: 40px;
+  background: var(--apex-bg-input);
+  border: 1px solid var(--apex-border-default);
+  border-radius: var(--apex-radius-xs);
+  font-size: var(--apex-text-xs);
+  font-weight: 700;
+  color: var(--apex-text-secondary);
+}
+.apex-term-btn[aria-pressed="true"], .apex-term-btn.is-active { background: var(--apex-accent-gold); border-color: var(--apex-accent-gold); color: var(--apex-text-inverse); }
+
+.apex-calc-mode-toggle { display: inline-flex; border: 1px solid var(--apex-border-default); border-radius: var(--apex-radius-xs); overflow: hidden; }
+.apex-calc-mode-toggle button { padding: 0.3rem 0.75rem; font-size: var(--apex-text-xs); font-weight: 700; color: var(--apex-text-secondary); }
+.apex-calc-mode-toggle button[aria-pressed="true"] { background: var(--apex-accent-gold); color: var(--apex-text-inverse); }
+
+.apex-calculator__summary {
+  padding: var(--apex-space-6);
+  background: var(--apex-bg-elevated);
+  border: 1px solid var(--apex-border-gold);
+  border-radius: var(--apex-radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-4);
+}
+.apex-calculator__monthly { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 700; color: var(--apex-accent-gold); line-height: 1.1; transition: color 250ms var(--apex-ease-luxury); }
+.apex-calculator__monthly.is-updated { color: var(--apex-text-primary); }
+.apex-calculator__breakdown { display: flex; flex-direction: column; gap: var(--apex-space-3); padding-top: var(--apex-space-4); border-top: 1px solid var(--apex-border-subtle); }
+.apex-calculator__line { display: flex; justify-content: space-between; gap: var(--apex-space-4); font-size: var(--apex-text-sm); }
+.apex-calculator__line--total { padding-top: var(--apex-space-3); border-top: 1px solid var(--apex-border-default); font-weight: 700; color: var(--apex-text-primary); }
+.apex-pdp-narrative { max-width: 72ch; }
+
+@media (min-width: 768px) {
+  .apex-spec-grid { grid-template-columns: repeat(2, 1fr); column-gap: var(--apex-space-10); }
+  .apex-calculator { padding: var(--apex-space-8); }
+}
+@media (min-width: 1024px) {
+  .apex-pdp-hero { grid-template-columns: 1.45fr 1fr; align-items: start; }
+  .apex-pdp-panel { position: sticky; top: calc(var(--apex-header-height) + var(--apex-space-6)); }
+  .apex-telemetry-ribbon { grid-template-columns: repeat(4, 1fr); }
+  .apex-calculator { grid-template-columns: 1.2fr 1fr; align-items: start; }
+}
+
+/* Vehicle angle selector */
+.apex-pdp-gallery,.apex-pdp-panel{min-width:0}
+.apex-pdp-gallery:has(.angle-strip) .apex-pdp-stage img,.angle-view img{touch-action:pan-y pinch-zoom;user-select:none;object-fit:contain;cursor:zoom-in;background:black}
+.angle-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.angle-strip button{border:1px solid var(--apex-border-default);border-radius:5px;overflow:hidden;color:#cacaca;background:#111217;font-size:13px;font-weight:600}
+.angle-strip img{display:block;width:100%;aspect-ratio:2.15;object-fit:cover;opacity:.78}
+.angle-strip span{display:block;padding:8px 1px}
+.angle-strip button[aria-pressed=true],.angle-strip button:hover{border-color:var(--apex-accent-gold);color:var(--apex-accent-gold)}
+.angle-strip button[aria-pressed=true] img,.angle-strip button:hover img{opacity:1}
+.angle-tools,.angle-bar{display:flex;align-items:center;justify-content:space-between;color:#dadada;font-size:14px}
+.angle-tools button{color:var(--apex-accent-gold);padding:8px 2px}
+.angle-view{position:fixed;inset:0;margin:auto;border:0;padding:0;width:min(96vw,1440px);max-width:96vw;max-height:96dvh;background:black;color:white;border-radius:8px}
+.angle-view::backdrop{background:#040408ed}
+html:has(.angle-view[open]){overflow:hidden}
+.angle-view img{width:100%;height:min(78dvh,61vw);cursor:zoom-out;display:block}
+.angle-bar{padding:8px 15px;background:#121317}
+.angle-view button,.angle-arrow{height:40px;width:40px;border-radius:50%;color:white;background:#11141abc;border:1px solid #ffffff42;font:28px/1 Arial}
+.angle-close,.angle-arrow{position:absolute;right:10px;top:10px;z-index:3}
+.angle-arrow{top:calc(50% - 20px)}
+.angle-arrow[data-step="-1"]{left:10px}
+.angle-view button:hover,.angle-arrow:hover{border-color:var(--apex-accent-gold);color:var(--apex-accent-gold)}
+@media(max-width:700px){
+ .apex-pdp-hero{padding-inline:12px;grid-template-columns:minmax(0,1fr)}
+ .angle-strip{gap:5px}.angle-strip button{font-size:12px}
+ .angle-strip img{aspect-ratio:1.65}
+ .angle-view{padding-top:54px}
+ .angle-arrow{top:auto;bottom:6px;width:34px;height:34px}
+}
